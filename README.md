@@ -1,0 +1,31 @@
+# 🛡️ UptimeGuard - Full-Stack Monitoring SaaS
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/153f467f-1db2-4e18-bcad-8d7cbeb19452" />
+<img width="1907" height="1016" alt="image" src="https://github.com/user-attachments/assets/7b40306d-eb99-49ba-840f-876153863c96" />
+
+
+UptimeGuard is a modern, full-stack server and API monitoring application built with Laravel 13, Vue 3, and TypeScript. It allows users to track the uptime, response time, and incidents of their websites and APIs autonomously.
+
+## 🚀 Key Technical Features
+*   **Background Queue Processing:** Utilizes Laravel Jobs (`CheckMonitorJob`) and Queues to ping external URLs asynchronously, preventing HTTP timeouts for the user.
+*   **Automated Scheduler:** A custom Artisan command (`app:check-monitors`) runs via the Laravel Task Scheduler to automatically check all active monitors every minute.
+*   **Live Polling:** Integrated Inertia.js `usePoll` hook to silently refresh the monitor details every 10 seconds for real-time data updates without page reloads.
+*   **Incident Management:** Automatically creates incidents when a site goes down (returns 500 or times out) and resolves them when it comes back online.
+*   **Performance Optimized:** Added a composite database index on `monitor_id` and `created_at` to ensure the ping history query remains lightning-fast even with millions of rows.
+*   **Security:** Uses Laravel Policies to ensure users can only view and manage their own monitors.
+*   **Test-Driven:** 28 passing PHPUnit tests, utilizing `Http::fake()` to simulate server crashes and `Queue::fake()` to test job dispatching without hitting real external APIs.
+
+## 🛠️ Tech Stack
+*   **Backend:** Laravel 13, PHP 8.5
+*   **Frontend:** Vue 3 (Composition API), TypeScript, Tailwind CSS, Inertia.js
+*   **Database:** MySQL / SQLite
+*   **Testing:** PHPUnit
+
+## 💻 Local Setup
+1. Clone the repo: `git clone https://github.com/rushikeshkarad12-dev/uptimeguard.git`
+2. Install dependencies: `composer install` & `npm install`
+3. Setup environment: `cp .env.example .env` & `php artisan key:generate`
+4. Run migrations: `php artisan migrate`
+5. Start the application (runs Server, Vite, and Queue simultaneously):
+   ```bash
+   composer run dev
