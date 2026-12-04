@@ -4,6 +4,12 @@
 
 <img width="1907" height="1016" alt="image" src="https://github.com/user-attachments/assets/7b40306d-eb99-49ba-840f-876153863c96" />
 
+<img width="1917" height="1026" alt="image" src="https://github.com/user-attachments/assets/5f6d55fc-c784-4446-890a-06af727cb537" />
+
+<img width="1916" height="1017" alt="image" src="https://github.com/user-attachments/assets/b8ee9ff6-ffdf-4f64-a7e9-3d5341381f3a" />
+
+
+
 
 UptimeGuard is a modern, full-stack server and API monitoring application built with Laravel 13, Vue 3, and TypeScript. It allows users to track the uptime, response time, and incidents of their websites and APIs autonomously.
 
