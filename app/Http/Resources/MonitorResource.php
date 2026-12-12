@@ -2,11 +2,12 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Monitor;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @property \App\Models\Monitor $resource
+ * @property Monitor $resource
  */
 class MonitorResource extends JsonResource
 {
