@@ -33,7 +33,7 @@ class CheckMonitorJob implements ShouldQueue
         try {
             $response = Http::timeout(10)->get($this->monitor->url);
 
-            $responseTime = round((microtime(true) - $start) * 1000);
+            $responseTime = (int) round((microtime(true) - $start) * 1000);
             $isUp = $response->successful();
             $statusCode = $response->status();
         } catch (\Exception $e) {

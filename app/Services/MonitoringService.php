@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\DB;
 
 class MonitoringService
 {
-    public function recordPing(Monitor $monitor, bool $isUp, ?int $statusCode, int $responseTime)
+    public function recordPing(Monitor $monitor, bool $isUp, ?int $statusCode, int $responseTime): void
     {
-        return DB::transaction(function () use ($monitor, $isUp, $statusCode, $responseTime) {
+        DB::transaction(function () use ($monitor, $isUp, $statusCode, $responseTime) {
             $monitor->pingChecks()->create([
                 'is_up' => $isUp,
                 'status_code' => $statusCode,

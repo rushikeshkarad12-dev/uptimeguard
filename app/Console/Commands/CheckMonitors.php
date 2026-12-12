@@ -12,7 +12,7 @@ use Illuminate\Console\Command;
 #[Description('Command description')]
 class CheckMonitors extends Command
 {
-    public function handle()
+    public function handle(): void
     {
         $this->info('Starting monitor checks...');
 

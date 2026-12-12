@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Inertia\Response;
+use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StoreMonitorRequest;
 use App\Http\Requests\UpdateMonitorRequest;
 use App\Http\Resources\MonitorResource;
@@ -14,7 +16,7 @@ class MonitorController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): Response
     {
         return Inertia::render('Dashboard', [
             'monitors' => (MonitorResource::collection(auth()->user()->monitors()->latest()->get()))->resolve(),
@@ -24,7 +26,7 @@ class MonitorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreMonitorRequest $request)
+    public function store(StoreMonitorRequest $request): RedirectResponse
     {
         $monitor = auth()->user()->monitors()->create($request->validated());
         CheckMonitorJob::dispatch($monitor);
@@ -35,7 +37,7 @@ class MonitorController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Monitor $monitor)
+    public function show(Monitor $monitor): Response
     {
         $this->authorize('view', $monitor);
 
@@ -52,7 +54,7 @@ class MonitorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateMonitorRequest $request, Monitor $monitor)
+    public function update(UpdateMonitorRequest $request, Monitor $monitor): RedirectResponse
     {
         $this->authorize('update', $monitor);
         $monitor->update($request->validated());
@@ -63,7 +65,7 @@ class MonitorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Monitor $monitor)
+    public function destroy(Monitor $monitor): RedirectResponse
     {
         $this->authorize('delete', $monitor);
         $monitor->delete();

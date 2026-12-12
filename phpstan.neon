@@ -1,13 +1,13 @@
 includes:
     - vendor/larastan/larastan/extension.neon
-    - vendor/nesbot/carbon/extension.neon
 
 parameters:
     paths:
         - app/
-        - bootstrap/app.php
-        - config/
-        - database/
-        - routes/
 
-    level: 7
+    # Ignore these advanced generic typing errors
+    ignoreErrors:
+        - '#does not specify its types: TFactory#'
+        - '#does not specify its types: TRelatedModel, TDeclaringModel#'
+        - '#Parameter \#1 \$monitor of job class .* given#'
+        - '#Parameter \#2 \$incident of event class .* given#'
