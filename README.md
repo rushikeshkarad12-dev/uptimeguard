@@ -39,3 +39,6 @@ UptimeGuard is a modern, full-stack server and API monitoring application built 
 5. Start the application (runs Server, Vite, and Queue simultaneously):
    ```bash
    composer run dev
+
+
+
