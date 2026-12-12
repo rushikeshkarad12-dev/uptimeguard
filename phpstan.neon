@@ -2,12 +2,12 @@ includes:
     - vendor/larastan/larastan/extension.neon
 
 parameters:
+    level: 5
     paths:
         - app/
 
-    # Ignore these advanced generic typing errors
+    reportUnmatchedIgnoredErrors: false
+
     ignoreErrors:
-        - '#does not specify its types: TFactory#'
-        - '#does not specify its types: TRelatedModel, TDeclaringModel#'
         - '#Parameter \#1 \$monitor of job class .* given#'
         - '#Parameter \#2 \$incident of event class .* given#'
