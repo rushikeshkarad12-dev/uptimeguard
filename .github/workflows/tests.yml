@@ -41,8 +41,8 @@ jobs:
       - name: Generate App Key
         run: php artisan key:generate
 
-      - name: Generate Wayfinder Routes
-        run: php artisan wayfinder:generate --with-form 
+      - name: Build Frontend
+        run: npm run build
 
       - name: Create SQLite Database File
         run: touch database/database.sqlite
