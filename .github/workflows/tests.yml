@@ -15,24 +15,37 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+        uses: actions/checkout@v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           tools: composer:v2
           coverage: none
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Setup Application
-        run: composer setup
+      - name: Copy .env
+        run: cp .env.example .env
 
-      - name: Run CI Checks
+      - name: Generate App Key
+        run: php artisan key:generate
+
+      - name: Setup SQLite Database
+        run: |
+          touch database/database.sqlite
+          sed -i 's/DB_CONNECTION=mysql/DB_CONNECTION=sqlite/' .env
+          sed -i 's/DB_DATABASE=uptimeguard_db/DB_DATABASE=database\\/database.sqlite/' .env
+
+      - name: Install Composer Dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run Migrations
+        run: php artisan migrate --force
+
+      - name: Run CI Checks (Tests)
         run: composer ci:check
