@@ -42,7 +42,7 @@ jobs:
         run: php artisan key:generate
 
       - name: Generate Wayfinder Routes
-        run: php artisan wayfinder:generate
+        run: php artisan wayfinder:generate --with-form 
 
       - name: Create SQLite Database File
         run: touch database/database.sqlite
