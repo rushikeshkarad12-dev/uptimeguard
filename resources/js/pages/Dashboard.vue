@@ -110,3 +110,4 @@ const deleteMonitor = (id:number) =>{
 
         </div>
 </template>
+

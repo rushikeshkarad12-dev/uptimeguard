@@ -34,3 +34,4 @@ export interface Monitor {
     ping_checks?: PingCheck[];
     incidents?: Incident[];
 }
+
