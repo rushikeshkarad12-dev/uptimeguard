@@ -25,7 +25,7 @@ class StoreMonitorRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'url' => ['required','url:http,https','max:255',Rule::unique('monitors','url')->where('user_id', $this->user()->id)],
+            'url' => ['required', 'url:http,https', 'max:255', Rule::unique('monitors', 'url')->where('user_id', $this->user()->id)],
             'frequency_minutes' => 'sometimes|required|integer|min:1|max:1440',
             'is_active' => 'sometimes|required|boolean',
         ];

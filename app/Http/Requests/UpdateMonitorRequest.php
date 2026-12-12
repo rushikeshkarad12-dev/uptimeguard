@@ -25,7 +25,7 @@ class UpdateMonitorRequest extends FormRequest
     {
         return [
             'name' => 'sometimes|required|string|max:255',
-            'url' => ['sometimes','required','url:http,https',Rule::unique('monitors','url')->where('user_id', $this->user()->id)->ignore($this->route('monitor'))],
+            'url' => ['sometimes', 'required', 'url:http,https', Rule::unique('monitors', 'url')->where('user_id', $this->user()->id)->ignore($this->route('monitor'))],
             'frequency_minutes' => 'sometimes|required|integer|min:1|max:1440',
             'is_active' => 'sometimes|required|boolean',
         ];

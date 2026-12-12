@@ -2,11 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\CheckMonitorJob;
+use App\Models\Monitor;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use App\Models\Monitor;
-use App\Jobs\CheckMonitorJob;
 
 #[Signature('app:check-monitors')]
 #[Description('Command description')]
@@ -18,8 +18,7 @@ class CheckMonitors extends Command
 
         $monitors = Monitor::where('is_active', true)->get();
 
-        foreach($monitors as $monitor)
-        {
+        foreach ($monitors as $monitor) {
             CheckMonitorJob::dispatch($monitor);
         }
 
