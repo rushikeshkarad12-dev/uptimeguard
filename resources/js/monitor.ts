@@ -26,12 +26,11 @@ export interface Monitor {
     user_id: number;
     name: string;
     url: string;
-    frequency_minutes: number; 
+    frequency_minutes: number;
     is_active: boolean;
     last_checked_at: string | null;
-    
+
     user?: User;
     ping_checks?: PingCheck[];
     incidents?: Incident[];
 }
-
