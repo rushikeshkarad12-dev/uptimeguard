@@ -35,12 +35,14 @@ jobs:
       - name: Install Composer Dependencies
         run: composer install --no-interaction --prefer-dist
 
-      # 🚨 ADDED THIS: Install frontend dependencies
       - name: Install NPM Dependencies
         run: npm install
 
       - name: Generate App Key
         run: php artisan key:generate
+
+      - name: Generate Wayfinder Routes
+        run: php artisan wayfinder:generate
 
       - name: Create SQLite Database File
         run: touch database/database.sqlite
