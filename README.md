@@ -1,6 +1,5 @@
 # 🛡️ UptimeGuard - Full-Stack Monitoring SaaS
 
-<img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/ec58a978-78ae-4291-ae29-c6986ca56793" />
 
 <img width="1907" height="1016" alt="image" src="https://github.com/user-attachments/assets/7b40306d-eb99-49ba-840f-876153863c96" />
 
